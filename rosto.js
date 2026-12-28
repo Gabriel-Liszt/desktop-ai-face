@@ -292,7 +292,7 @@ void main(){
       const V1=vida.S,quer=V1.animo>.3?['pirueta','cambalhota','danca','mola']:V1.tedio>45?['tear','embaralhar','costura','aneis','onda']:E.jogos;
       let L=quer.filter(j=>j!==jult);if(!L.length)L=['pirueta'];nafala=false;jult=jogo=L[Math.random()*L.length|0];jk=0}
     let J={};
-    if(jogo){const [d,f]=JOGOS[jogo];jk+=dt/d*((livre||nafala&&(E.estado==='falando'||E.estado==='quieto'))&&E.brincar?1:Math.max(3,d/.6));
+    if(jogo){const [d,f]=JOGOS[jogo];jk+=dt/d*((livre||nafala&&(E.estado==='falando'||E.estado==='quieto'||E.estado==='ouvindo'))&&E.brincar?1:Math.max(3,d/.6));
       if(jk>=1){jogo=null;jprox=t+(vida.S.animo>.3?7:14)+Math.random()*12}
       else{J=f(jk);if(livre)for(const k of ['smile','eyeL','eyeR','squint','gx','gy'])if(k in J)A[k]=J[k]}}
     A.vaga=livre&&E.brincar?1:0;

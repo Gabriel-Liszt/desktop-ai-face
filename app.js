@@ -141,7 +141,7 @@ pc.ouve('gesto',async g=>{
     else if(E.estado==='quieto'&&await acordar()){E.humor='curioso';cap('Oi, pode falar.');dizer('Oi, pode falar.')}}
   else if(g==='punho'){if(ligado&&!trabalhando()){calar();dormir();cap('Tá bom, até já.',false,3000)}}
   else if(g==='joinha')E.sente('orgulho','você fez joinha');else if(g==='negativo')E.sente('recusa','você não gostou');
-  else if(g==='amor'){E.sente('alegria','você mandou carinho');if(!trabalhando()&&E.estado==='quieto')E.jogar='pirueta'}
+  else if(g==='amor'){E.sente('alegria','você mandou carinho');if(!trabalhando()&&(E.estado==='quieto'||E.estado==='ouvindo'))E.jogar='pirueta'}
 });
 pc.ouve('voz',m=>{
   if(m.t==='som')som(m);
