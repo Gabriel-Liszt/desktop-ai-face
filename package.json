@@ -1,0 +1,90 @@
+{
+ "name": "desktop-ai-face",
+ "version": "1.7.0",
+ "private": true,
+ "main": "main.js",
+ "scripts": {
+  "start": "electron .",
+  "modelos": "node scripts/baixar-modelos.mjs",
+  "test": "node testes/percepcao.mjs",
+  "instalador": "electron-builder --win nsis --publish never"
+ },
+ "dependencies": {
+  "@mediapipe/tasks-vision": "1.5.0",
+  "sherpa-onnx-node": "^1.13.8",
+  "sherpa-onnx-win-x64": "^1.13.8",
+  "three": "^0.188.0"
+ },
+ "devDependencies": {
+  "electron": "45.8.2",
+  "electron-builder": "^26.18.0"
+ },
+ "productName": "Desktop AI Face",
+ "description": "Assistente de voz com rosto 3D. Usa o Claude Code.",
+ "author": "Gabriel-Liszt",
+ "build": {
+  "appId": "local.desktop-ai-face",
+  "asar": false,
+  "npmRebuild": false,
+  "compression": "store",
+  "directories": {
+   "output": "saida"
+  },
+  "files": [
+   "main.js",
+   "preload.js",
+   "voz.js",
+   "maos.js",
+   "chamado.js",
+   "visao.html",
+   "visao.js",
+   "percepcao.js",
+   "preload-visao.js",
+   "olhar.ps1",
+   "vida.js",
+   "avisos.js",
+   "cores.js",
+   "painel.html",
+   "painel.js",
+   "preload-painel.js",
+   "miniaturas/**",
+   "ouvinte.md",
+   "mouse.ps1",
+   "nome.js",
+   "app.js",
+   "rosto.js",
+   "index.html",
+   "persona.md",
+   "rosto.ico",
+   "package.json",
+   "modelos/**",
+   "!modelos/ouvido/test_wavs",
+   "!node_modules/three/**",
+   "node_modules/three/package.json",
+   "node_modules/three/LICENSE",
+   "node_modules/three/build/three.module.js",
+   "node_modules/three/build/three.core.js",
+   "!node_modules/@mediapipe/**",
+   "node_modules/@mediapipe/tasks-vision/package.json",
+   "node_modules/@mediapipe/tasks-vision/LICENSE",
+   "node_modules/@mediapipe/tasks-vision/NOTICE",
+   "node_modules/@mediapipe/tasks-vision/vision_bundle.mjs",
+   "node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.js",
+   "node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.wasm"
+  ],
+  "win": {
+   "icon": "rosto.ico",
+   "target": "nsis"
+  },
+  "nsis": {
+   "oneClick": true,
+   "perMachine": false,
+   "createDesktopShortcut": "always",
+   "createStartMenuShortcut": true,
+   "shortcutName": "Desktop AI Face",
+   "deleteAppDataOnUninstall": false,
+   "runAfterFinish": false
+  }
+ },
+ "license": "MIT"
+}

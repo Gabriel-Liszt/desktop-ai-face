@@ -1,0 +1,3 @@
+const {contextBridge,ipcRenderer:i}=require('electron');
+const S=['pcm','zerar','modo','diario','sintetizar','perguntar','lateral','estado','minimizar','painel','calar','solido','arrastar','roda','menu','entrar','resposta'],R=['cursor','pronto','aviso','lembrete','olhe','sente','camera','vejo','gesto','voz','falha','fala','lateral','visual','encaixe','escrito','parar','recado','chamar','religar','agindo','pedido','alternar','brincar','escrever','teste'];
+contextBridge.exposeInMainWorld('pc',{envia:(c,d)=>{if(S.includes(c))i.send(c,d)},ouve:(c,f)=>{if(R.includes(c))i.on(c,(_,d)=>f(d))},estado:()=>i.invoke('estado')});
