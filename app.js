@@ -155,6 +155,7 @@ let troca=0;const religar=()=>{clearTimeout(troca);troca=setTimeout(async()=>{if
 navigator.mediaDevices.addEventListener('devicechange',religar);pc.ouve('religar',religar);
 function acordei(){if(pronto)return;pronto=true;if(chamar)vigiar(true);else cap('Clique em mim para conversar.',false,9000)}
 pc.ouve('brincar',v=>E.brincar=v);
+pc.ouve('jogar',j=>{if(E.jogos?.includes(j))E.jogar=j}); // "Ver brincadeira" no menu
 pc.ouve('visual',v=>E.vestir(v));const encaixe=v=>document.body.classList.toggle('encaixado',v);pc.ouve('encaixe',encaixe);
 pc.ouve('escrito',t=>perguntar(t));pc.ouve('parar',()=>{if(trabalhando()||E.estado==='falando'||E.estado==='pensando'){calar();cap('Parei.',false,3000);ouvirDeNovo()}});
 pc.estado().then(s=>{E.vestir(s.visual);encaixe(s.docado);E.brincar=s.brincar;chamar=s.chamar;pc.ouve('pronto',acordei);if(s.pronto)acordei();else if(s.erro)cap('Minha voz falhou: '+s.erro)});

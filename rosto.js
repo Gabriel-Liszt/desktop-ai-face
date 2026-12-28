@@ -3,7 +3,7 @@ import * as T from 'three';
 import {paleta} from './cores.js';
 import {criarVida} from './vida.js';
 const FORMA=`
-uniform float t,open_,wide,smile,eyeL,eyeR,squint,hear,think,loose,appear,vaga,torce,fiar,bola,orb,trac,vale,boca,modo,fino,pulso,emb,fuga,falha,gira,abre,eco,erica,focoF;uniform vec3 foco;
+uniform float t,open_,wide,smile,eyeL,eyeR,squint,hear,think,loose,appear,vaga,torce,fiar,bola,ondas,orb,trac,vale,boca,modo,fino,pulso,emb,fuga,falha,gira,abre,eco,erica,focoF;uniform vec3 foco;
 float h1(float n){return fract(sin(n*127.1)*43758.5453);}
 float ga(float d,float s){return exp(-d*d/(s*s));}
 const vec2 EYE=vec2(.36,.08); const float MY=-.47;
@@ -53,7 +53,7 @@ export function criar(canvas){
   const r=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
   r.setPixelRatio(Math.min(2,devicePixelRatio*1.25));r.setSize(480,500,false);r.setClearColor(0,0);
   const cena=new T.Scene(),cam=new T.PerspectiveCamera(27,480/500,.1,30);cam.position.set(0,0,6.6);
-  const U={t:{value:0}};for(const k of ['open_','wide','smile','eyeL','eyeR','squint','hear','think','loose','appear','flow','vaga','torce','fiar','orb','bola','emb','fuga','falha','gira','abre','eco','brilho','erica','focoF'])U[k]={value:0};U.bola.value=9;
+  const U={t:{value:0}};for(const k of ['open_','wide','smile','eyeL','eyeR','squint','hear','think','loose','appear','flow','vaga','torce','fiar','orb','bola','ondas','emb','fuga','falha','gira','abre','eco','brilho','erica','focoF'])U[k]={value:0};U.bola.value=9;
   U.gaze={value:new T.Vector3(0,0,1)};U.foco={value:new T.Vector3(0,0,1)};U.vico={value:1};for(const k of ['trac','vale','boca','bochecha','modo','neo','holo','arco','luzvoz','pulso'])U[k]={value:0};U.fino={value:1};for(const k of ['CORAL','PEACH','ROSE','PLUM','BEIRA'])U[k]={value:new T.Vector3()};
   const cab=new T.Group();cena.add(cab);
 
@@ -86,20 +86,22 @@ void main(){
   p+=n*think*.012*sin(th*9.+id*2.4-t*6.);
   // à toa: ondinhas passeiam, um calombo desce, anéis se soltam, fios giram
   p+=n*vaga*(.012+.03*tras)*sin(th*3.+id*.55+t*1.5);
-  p.xz*=1.+.17*ga(ph*.72-bola,.24);
+  // calombo que desce; na brincadeira "onda", vem um trem de três seguidos
+  float ox=ph*.72-bola;p.xz*=1.+.17*(ga(ox,.24)+ondas*(ga(ox-.75,.24)+ga(ox-1.5,.24)));
   float anel=step(abs(mod(id,9.)-4.),.1)*orb;
   p.xz*=1.+anel*(1.40/max(.55,length(p.xz))-1.);
-  p.y+=anel*(.20*sin(th*(mod(id,2.)<1.?1.:-1.)+t*2.6+id)-p.y*.25);
-  float fz=clamp(fiar*1.7-(id/54.)*.7,0.,1.);fz=fz*fz*(3.-2.*fz);
+  p.y+=anel*(.10*sin(th*(mod(id,2.)<1.?1.:-1.)+t*1.8+id)-p.y*.25);
+  // calmo de propósito: os fios giram quase juntos, sem desmanchar o rosto
+  float fz=clamp(fiar*1.35-(id/54.)*.35,0.,1.);fz=fz*fz*(3.-2.*fz);
   float an=fz*6.28318*(mod(id,2.)<1.?1.:-1.)+torce*sin(ph*1.6);
   mat2 G=mat2(cos(an),-sin(an),sin(an),cos(an));p.xz=G*p.xz;n.xz=G*n.xz;B.xz=G*B.xz;
-  // embaralhar: cada fio troca de altura com outro e depois volta
+  // embaralhar: como um cadeado de segredo, cada fio gira em volta da cabeça um tanto
+  // diferente e depois todos voltam. Só gira, sem mudar de altura: o rosto nunca entorta.
   float par=mod(id,2.)<1.?1.:-1.,ek=clamp(emb*1.5-q*.5,0.,1.);ek=ek*ek*(3.-2.*ek);
-  float y0=-.992+1.984*(id+.5)/54.,y1=-.992+1.984*(mod(id*23.+7.,54.)+.5)/54.;
-  if(modo<.5)p.xz*=mix(1.,min(3.,sqrt((1.-y1*y1)/(1.-y0*y0))),ek)*(1.+.20*par*sin(ek*3.1416));
-  p.y+=(y1-y0)*(modo>.5&&modo<1.5?.35:1.06)*ek;
+  float ae=ek*(h1(id*7.31+2.)-.5)*3.6;
+  mat2 Ge=mat2(cos(ae),-sin(ae),sin(ae),cos(ae));p.xz=Ge*p.xz;n.xz=Ge*n.xz;B.xz=Ge*B.xz;
   // entrar e sair: metade abre para fora, metade mergulha, e cada fio se recolhe e volta
-  float fk=sin(3.14159*clamp((fuga-q*.6)/.4,0.,1.));fk*=fk;vFu=fk;p.xz*=1.+fk*(par>0.?.30:-.28);
+  float fk=sin(3.14159*clamp((fuga-q*.6)/.4,0.,1.));fk*=fk;vFu=fk;p.xz*=1.+fk*(par>0.?.16:-.15);
   // falha de sinal do holograma; eco da voz na varredura
   float fb=floor(id/5.),fq=floor(t*9.);p.x+=falha*step(.55,h1(fb+fq*7.))*.22*(h1(fb*3.+fq)-.5);
   float le=length(p.xy-vec2(0.,MY)),ec=eco*sin(le*15.-t*9.)*smoothstep(1.7,.15,le);p.z+=ec*.07;p.y+=ec*.024;
@@ -237,14 +239,15 @@ void main(){
   const suave=k=>k*k*k*(k*(k*6-15)+10),vai=(k,a=.2)=>suave(Math.min(1,k/a))*suave(Math.min(1,(1-k)/a)),V=Math.PI*2,sen=Math.sin;
   const JOGOS={
     pirueta:[2.8,k=>({ry:V*2*suave(k),torce:1.5*sen(V*suave(k)),pula:.10*sen(Math.PI*k),smile:.9})],
-    onda:[3.6,k=>({bola:1.7-3.4*(k*2%1),gy:.32*Math.cos(k*2*V),smile:.8})],
-    tear:[4.6,k=>({fiar:k,smile:.8,eyeL:.95,eyeR:.95})],
+    // três passadas, cada uma com um trem de três ondas; some e volta suave entre elas
+    onda:[5,k=>{const f=k*3%1;return {bola:1.7-4.9*f,ondas:sen(Math.PI*f),gy:.32*Math.cos(k*3*V),smile:.8}}],
+    tear:[6,k=>({fiar:k,smile:.8,eyeL:.95,eyeR:.95})],
     aneis:[6,k=>({orb:vai(k),gx:.5*sen(k*V*2)*vai(k),rx:.16*vai(k),smile:.9,eyeL:.95,eyeR:.95,squint:.35})],
     cambalhota:[2,k=>({rz:-V*suave(k),pula:.20*sen(Math.PI*k),longe:1.7*sen(Math.PI*k),smile:.95,eyeL:1,eyeR:1,squint:.3})],
     mola:[2.6,k=>({estica:.17*sen(k*V*3)*(1-k),torce:.3*sen(k*V*2)*(1-k),smile:.9})],
     espiar:[4.4,k=>({ry:2.7*suave(Math.min(1,k/.25))*(1-suave(Math.max(0,Math.min(1,(k-.6)/.16)))),eyeL:k>.82&&k<.92?.05:1.1,eyeR:1.1,smile:.95,rz:.08*vai(k)})],
-    embaralhar:[3.8,k=>({emb:vai(k,.40),smile:.85})],
-    costura:[4.2,k=>({fuga:k,smile:.85})],
+    embaralhar:[4.2,k=>({emb:sen(Math.PI*k),smile:.85})], // sobe e desce sem parar no meio
+    costura:[5.2,k=>({fuga:k,smile:.85})],
     danca:[5,k=>({rz:.20*sen(k*V*4)*vai(k),lado:.14*sen(k*V*4)*vai(k),pula:.06*Math.abs(sen(k*V*4))*vai(k),torce:.45*sen(k*V*4-.7)*vai(k),smile:.95,squint:.5})]
   };
   /* Jeito de cada um falar. F acompanha a voz: nova frase muda a pose, ênfase dá um impulso, pausa relaxa. */
@@ -313,7 +316,7 @@ void main(){
     for(const k in U)if(k in P)U[k].value=P[k];U.loose.value=P.loose*solto;if(rosto==='orbe')U.vaga.value=P.vaga*1.6;
     U.eyeL.value=P.eyeL*(1-piscar*.98);U.eyeR.value=P.eyeR*(1-piscar*.98);
     U.t.value=calmo?0:t;U.flow.value=calmo?0:flow;U.appear.value=ap;U.torce.value=soma('torce');for(const k of ['emb','fuga','falha','abre','eco','brilho','erica'])U[k].value=Math.max(0,soma(k));U.vico.value+=(W.vico-U.vico.value)*(1-Math.exp(-dt*2));
-    U.focoF.value=rosto==='orbe'?ap*Math.max(0,Math.min(1.25,P.eyeL))*(1-piscar):0;U.foco.value.set(P.gx*1.15,P.gy*1.15+.05,1).normalize();U.gira.value=F.gira;U.fiar.value=J.fiar||0;U.orb.value=J.orb||0;U.bola.value=J.bola??Q.bola??9;U.gaze.value.set(P.gx,P.gy,1).normalize();
+    U.focoF.value=rosto==='orbe'?ap*Math.max(0,Math.min(1.25,P.eyeL))*(1-piscar):0;U.foco.value.set(P.gx*1.15,P.gy*1.15+.05,1).normalize();U.gira.value=F.gira;U.fiar.value=J.fiar||0;U.orb.value=J.orb||0;U.bola.value=J.bola??Q.bola??9;U.ondas.value=J.ondas||0;U.gaze.value.set(P.gx,P.gy,1).normalize();
     cab.rotation.set(P.rx+soma('rx'),P.ry+soma('ry'),P.rz+soma('rz'));
     const es=soma('estica');{const e=1+soma('infla');cab.scale.set((1-es*.6)*e,(1+es)*e,(1-es*.6)*e)};cab.position.x=soma('lado');cab.position.z=-soma('longe');
     cab.position.y=.02+soma('pula');

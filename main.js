@@ -298,6 +298,8 @@ ipcMain.on('menu',(_,s)=>Menu.buildFromTemplate([
   {label:'Tamanho',submenu:[['Pequeno',.6],['Médio',.8],['Grande',1],['Enorme',1.3]].map(([label,e])=>({label,click:()=>escala(e)}))},
   {label:'Acordar quando eu disser “Claude”',type:'checkbox',checked:cfg.chamar,click:()=>{cfg.chamar=!cfg.chamar;guardar();diz('chamar',cfg.chamar)}},
   {label:'Modo livre (não pedir permissão a cada passo)',type:'checkbox',checked:cfg.livre,click:()=>{cfg.livre=!cfg.livre;guardar();if(turno)falha('Mudei o modo. Repita o pedido.');else{const p=cli;cli=null;p?.kill()}ligarCli();diz('aviso',cfg.livre?'Modo livre ligado.':'Vou pedir permissão a cada passo.')}},
+  // roda uma brincadeira na hora, para ver como ela fica sem esperar o rosto ficar à toa
+  {label:'Ver brincadeira',submenu:[['Embaralhar os fios','embaralhar'],['Tear','tear'],['Costura','costura'],['Anéis','aneis'],['Onda','onda'],['Pirueta','pirueta'],['Cambalhota','cambalhota'],['Dança','danca'],['Mola','mola'],['Espiar','espiar']].map(([label,j])=>({label,click:()=>diz('jogar',j)}))},
   {label:'Piruetas e brincadeiras',type:'checkbox',checked:cfg.brincar,click:()=>{cfg.brincar=!cfg.brincar;guardar();diz('brincar',cfg.brincar);dizp('cfg',visual())}},
   {label:'Sempre por cima',type:'checkbox',checked:cfg.cima,click:()=>ajustar('cima',!cfg.cima)},{label:'Usar a câmera para me ver',type:'checkbox',checked:cfg.camera,click:()=>ajustar('camera',!cfg.camera)},
   {label:'Avisar quando terminar',type:'checkbox',checked:cfg.avisos,click:()=>ajustar('avisos',!cfg.avisos)},{label:'Lembrar a cada 2 minutos se eu não responder',type:'checkbox',checked:cfg.lembretes,click:()=>ajustar('lembretes',!cfg.lembretes)},
